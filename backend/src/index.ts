@@ -1,7 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import readline from "readline"
 import dotenv from "dotenv"
-import { askquestion, closereadline } from "./utils/tool.utils";
+import { askquestion, closereadline, projectroot } from "./utils/tool.utils";
+import { agentloop } from "./agentloop";
 
 dotenv.config()
 
@@ -22,23 +23,12 @@ async function main (){
             break;
         }
 
-        const stream = await ai.interactions.create({
-        model : "gemini-3.5-flash-lite",
-        input : userinput,
-        previous_interaction_id : previous_interaction_id,
-        stream : true,
-        })
-   
-        
-        for await (const event of stream){
-            if(event.event_type === "interaction.completed"){
-                previous_interaction_id = event.interaction.id
-            }
-            if(event.event_type === 'step.delta' && event.delta.type === "text" ){
-                process.stdout.write(event.delta.text)
-            }
-        }
-        console.log()
+        previous_interaction_id = await agentloop({
+            ai,
+            userinput,
+            previous_interaction_id,
+            projectPath : projectroot
+        });
         firstTurn = false
     }
 }
