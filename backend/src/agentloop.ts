@@ -43,22 +43,18 @@ export async function agentloop({
 
 
         let tool_call : {id: string, name : string, arguments: Record<string, any>} | undefined
-        
 
         for await(const event of stream){
-            if(event.event_type === "interaction.completed" || event.event_type === "interaction.created"){
+            if(event.event_type === "interaction.completed"){
                 currentId = event.interaction.id;
             }
             if(event.event_type === "step.start" && event.step.type === "function_call"){
                 tool_call = {
                     id : event.step.id,
                     name : event.step.name,
-                    arguments : event.step.arguments ?? {}
+                    arguments : event.step.arguments
                 }
-                
-
             };
-            
             if(event.event_type === 'step.delta' && event.delta.type === "text" ){
                 process.stdout.write(event.delta.text)
             }
