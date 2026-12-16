@@ -1,20 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 import readline from "readline"
 import dotenv from "dotenv"
-import { stdin as input  , stdout as output } from "process";
+import { askquestion, closereadline } from "./utils/tool.utils";
 
 dotenv.config()
 
 
 const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
-const rl = readline.createInterface({ input , output})
-
-function askquestion(prompt : string): Promise<string>{
-    return new Promise((resolve) => {
-        rl.question(prompt, (answer) => resolve(answer))
-    });
-}
-
 
 
 async function main (){
@@ -26,7 +18,7 @@ async function main (){
             firstTurn? "\nhi how can i help today\n" : "\nany follow up\n"
         )
         if (userinput.trim().toLowerCase() === "exit"){
-            rl.close()
+            closereadline();
             break;
         }
 
