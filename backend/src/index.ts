@@ -1,5 +1,4 @@
 import { GoogleGenAI } from "@google/genai";
-import readline from "readline"
 import dotenv from "dotenv"
 import { askquestion, closereadline, projectroot } from "./utils/tool.utils";
 import { agentloop } from "./agentloop";

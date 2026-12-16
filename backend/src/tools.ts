@@ -4,13 +4,13 @@ export const TOOLS = [
     type: "function" as const,
     name: "BASH",
     description:
-      "Execute a bash command inside the project workspace (ls, cat, grep, mkdir, etc.).",
+      "Execute a Windows PowerShell command inside the project workspace (e.g., Get-ChildItem, Get-Content, Select-String, New-Item, Set-Content).",
     parameters: {
       type: "object",
       properties: {
         command: {
           type: "string",
-          description: "The shell command to run.",
+          description: "The PowerShell command to run.",
         },
         purpose: {
           type: "string",
