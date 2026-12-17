@@ -7,7 +7,7 @@ A terminal-based AI coding agent built from scratch with **Bun**, **TypeScript**
 - **Interactive CLI loop** — Prompts for tasks and follow-up questions in the terminal (`exit` to quit).
 - **Multi-turn conversations** — Preserves conversation context across turns using `previous_interaction_id`.
 - **Streaming agent loop** — Streams text replies live to stdout and accumulates streamed tool-call arguments (`step.start`, `arguments_delta`, `step.stop`), with a `MAX_STEPS` (`10`) safety prompt.
-- **Approved `BASH` tool (Windows PowerShell)** — Inspects and edits files inside `sandbox/` after displaying the command's purpose and waiting for `y/n` approval, with output truncated at `3,000` characters (`truncateresult`).
+- ** `BASH` tool (Windows PowerShell)** — Inspects and edits files inside `sandbox/` after displaying the command's purpose and waiting for `y/n` approval, with output truncated at `3,000` characters (`truncateresult`).
 - **Sandboxed workspace** — Restricted to `sandbox/` via both the system prompt (`WORKSPACE`) and process working directory (`cwd`).
 
 ## Project Structure
